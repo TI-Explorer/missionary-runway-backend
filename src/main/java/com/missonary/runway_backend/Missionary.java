@@ -9,10 +9,7 @@ package com.missonary.runway_backend;
  * @author eman
  */
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -25,8 +22,11 @@ public class Missionary {
     
     private String firstName;
     private String lastName;
-    private Integer countryIndex;
+    private Integer currencyIndex;
     private Double monthlyCostIndex;
     private Double currentBalance;
     
+    @ManyToOne
+    @JoinColumn(name = "region_id")
+    private Region region;
 }
