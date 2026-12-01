@@ -114,8 +114,21 @@ The runway calculation is implemented in `RunwayService` but is not exposed thro
    ```sql
    CREATE DATABASE missionary_db;
    ```
-3. **Set your credentials** in `src/main/resources/application.properties` (`spring.datasource.username` and `spring.datasource.password`) to match your local PostgreSQL install.
-4. **Run the app**
+3. **Create a `.env` file** in the project root, next to `pom.xml`, with your local database settings. This file is git-ignored, so it stays on your machine:
+   ```
+   DB_PASSWORD=your-postgres-password
+   DB_USERNAME=postgres
+   DB_URL=jdbc:postgresql://localhost:5432/missionary_db
+   ```
+
+   | Variable | Required | Default |
+   |---|---|---|
+   | `DB_PASSWORD` | Yes | none (the app will not start without it) |
+   | `DB_USERNAME` | No | `postgres` |
+   | `DB_URL` | No | `jdbc:postgresql://localhost:5432/missionary_db` |
+
+   Write the values without quotes. The app loads this file automatically (see `spring.config.import` in `application.properties`), so there is nothing else to configure. You can also set the same names as regular environment variables instead of using a file.
+4. **Run the app** from the project root, so the `.env` file is found
    ```bash
    ./mvnw spring-boot:run        # Mac/Linux
    mvnw.cmd spring-boot:run      # Windows
@@ -136,7 +149,6 @@ The API accepts cross-origin requests only from `http://localhost:5173`, so run 
 
 ## Known Limitations and Roadmap
 
-- **Database password is committed** in `application.properties`. It should come from an environment variable instead, for example `spring.datasource.password=${DB_PASSWORD}`.
 - **No authentication yet.** The `User` entity has a plain `password` field and no security layer is configured; passwords must be hashed (for example with BCrypt) before this is used for real logins.
 - **Limited endpoints.** Only listing and creating missionaries is exposed. Update and delete, plus endpoints for donations, donors, regions, currencies, and the runway calculation, are still to come.
 - **Currency rates are hardcoded** in `RunwayService` rather than read from the `Currency` entity, so rates can't be updated without a code change.
@@ -144,6 +156,3 @@ The API accepts cross-origin requests only from `http://localhost:5173`, so run 
 - **Money uses `Double`.** `BigDecimal` is the safer choice for currency.
 - **Test coverage is minimal.** The runway and inflation math are good candidates for unit tests.
 
-## Author
-
-Ethan Hara
