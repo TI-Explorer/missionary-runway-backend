@@ -13,6 +13,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 
+//this repository gives access to previously made database functions
 @Repository
 public interface DonationRepository extends JpaRepository<Donation, Long> {
     List<Donation> findByMissionaryId(Long missionaryId);

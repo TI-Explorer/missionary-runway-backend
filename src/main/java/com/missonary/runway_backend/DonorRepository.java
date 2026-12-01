@@ -12,6 +12,7 @@ package com.missonary.runway_backend;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+//the repository gives access to helpful database functions
 @Repository
 public interface DonorRepository extends JpaRepository<Donor, Long> {
     

@@ -12,6 +12,8 @@ package com.missonary.runway_backend;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+//this interface extends a repository so we have access to premade functions useful for 
+//performing database actions like inserting new data or updating columns
 @Repository
 public interface CurrencyRepository extends JpaRepository<Currency, Long> {
     
