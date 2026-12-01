@@ -124,8 +124,8 @@ The runway calculation is implemented in `RunwayService` but is not exposed thro
    | Variable | Required | Default |
    |---|---|---|
    | `DB_PASSWORD` | Yes | none (the app will not start without it) |
-   | `DB_USERNAME` | No | `postgres` |
-   | `DB_URL` | No | `jdbc:postgresql://localhost:5432/missionary_db` |
+   | `DB_USERNAME` | Yes | none |
+   | `DB_URL` | Yes | none |
 
    Write the values without quotes. The app loads this file automatically (see `spring.config.import` in `application.properties`), so there is nothing else to configure. You can also set the same names as regular environment variables instead of using a file.
 4. **Run the app** from the project root, so the `.env` file is found
