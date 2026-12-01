@@ -35,7 +35,7 @@ public class RunwayService {
             return -1; 
         }
 
-        double localBalance = missionary.getCurrentBalance();
+        double usdBalance = missionary.getCurrentBalance();
         double monthlyCost = missionary.getMonthlyCostIndex();
 
         //making sure no dividing by zero
@@ -48,14 +48,13 @@ public class RunwayService {
         double safetyBuffer = currencyData[currencyId][COL_VOLATILITY_BUFFER];
 
         
-        // We convert both balance and cost to USD
-        double balanceInUSD = localBalance / exchangeRate;
-        double costInUSD = monthlyCost / exchangeRate;
-
+        // the balance is in USD so multiply by the exchange rate to get the local currency amount
+        double balanceInLocal = usdBalance * exchangeRate;
+        
         // calcualte the amount that is including the saftey buffer
-        double safeBalance = balanceInUSD * safetyBuffer;
+        double safeBalance = balanceInLocal * safetyBuffer;
 
-        return (int) (safeBalance / costInUSD);
+        return (int) (safeBalance / monthlyCost);
     }
     
     //this calculates the impact inflation will have on a certain amount of money
